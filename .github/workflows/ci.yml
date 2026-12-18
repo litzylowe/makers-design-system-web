@@ -9,10 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: makers-design-system-web
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: litzylowe/makers-design-system
           path: makers-design-system
