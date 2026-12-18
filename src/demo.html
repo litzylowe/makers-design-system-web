@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Makers web components</title>
+  <link rel="stylesheet" href="makers.css">
+  <script type="module" src="makers-web.js"></script>
+  <style>
+    body { margin: 0; padding: var(--makers-space-inset-default); background: var(--makers-color-background-page); color: var(--makers-color-text-default); font-family: var(--makers-font-family-body); }
+    .row { display: flex; gap: var(--makers-space-inline-default); align-items: center; margin-block: var(--makers-space-stack-default); }
+  </style>
+</head>
+<body>
+  <h1>Makers web components</h1>
+  <div class="row"><makers-button>Save</makers-button><makers-button variant="secondary">Cancel</makers-button><makers-button disabled>Unavailable</makers-button></div>
+  <div class="row"><makers-badge>New</makers-badge><makers-badge variant="secondary">Beta</makers-badge><makers-badge variant="neutral">Draft</makers-badge></div>
+  <makers-button id="theme" variant="secondary">Toggle theme</makers-button>
+  <script>
+    document.getElementById('theme').addEventListener('click', () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

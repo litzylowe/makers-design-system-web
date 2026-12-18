@@ -1,0 +1,12 @@
+{
+  "name": "makers-design-system-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Makers design system: web components that consume the built tokens.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npx --yes http-server dist -p 4174 -c-1"
+  },
+  "engines": { "node": ">=20" }
+}

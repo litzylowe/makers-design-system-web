@@ -1,0 +1,27 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: makers-design-system-web
+      - uses: actions/checkout@v4
+        with:
+          repository: litzylowe/makers-design-system
+          path: makers-design-system
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: makers-design-system
+      - run: npm run build
+        working-directory: makers-design-system
+      - run: npm run build
+        working-directory: makers-design-system-web
